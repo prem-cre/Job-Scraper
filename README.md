@@ -1,179 +1,212 @@
-# 🔍 LinkedIn Job Scraper (Streamlit + Selenium)
+# 🔍 LinkedIn Job Scraper
 
-A **LinkedIn Job Scraper App** built using **Streamlit**, **Selenium**, and **BeautifulSoup** that automates LinkedIn login, fetches job listings for a given company, and displays them in a structured, downloadable format (CSV + JSON).
-
----
-
-## 📘 Features
-
-- ✅ Automated LinkedIn login (using credentials from `config.json`)
-- ✅ Search job listings for any company (e.g., Google, TCS, Infosys, etc.)
-- ✅ Extracts job title, company name, location, date posted, and job link
-- ✅ Displays data as a **table** and a **JSON viewer**
-- ✅ One-click **CSV download** of results
-- ✅ Optionally supports **headless scraping** (no browser window)
-- ✅ Built-in **error handling** and **loading animations**
+A robust **LinkedIn Job Scraper App** built with **Streamlit**, **Selenium**, and **BeautifulSoup**. This tool automates LinkedIn login, fetches job listings for any target company, and presents them in a structured, interactive format—ready for data analysis or export.
 
 ---
 
-## 🧩 Tech Stack
+## 🚀 Overview
+
+Easily search and extract job postings from LinkedIn by company name. The app logs in automatically (using credentials from `config.json` or environment variables), scrapes essential job details, and displays them in both tabular and JSON formats. Download your results in one click as a CSV file.
+
+---
+
+## ✨ Features
+
+- **Automated LinkedIn Login**  
+  Securely logs in using credentials from `config.json` or environment variables.
+- **Company-wide Job Search**  
+  Search for job postings from any company (e.g., Google, TCS, Infosys).
+- **Rich Data Extraction**  
+  Extracts job title, company, location, posting date, and direct job links.
+- **Interactive Output**  
+  Results are displayed as a sortable table and expandable JSON viewer.
+- **Easy Data Export**  
+  Download your dataset as a CSV with a single click.
+- **Headless Scraping**  
+  Option to run Chrome in headless mode for background automation.
+- **Error Handling & Feedback**  
+  Built-in error messages and loading animations enhance user experience.
+
+---
+
+## 🧰 Tech Stack
 
 - **Python 3.8+**
-- **Streamlit** – Frontend UI
-- **Selenium** – Web automation for LinkedIn
+- **Streamlit** – Intuitive frontend UI
+- **Selenium** – Browser automation
 - **BeautifulSoup (bs4)** – HTML parsing
-- **Pandas** – Data manipulation & CSV export
+- **Pandas** – Data handling and CSV export
 - **Google Chrome + ChromeDriver**
 
 ---
 
-## ⚙️ Installation Guide
+## ⚙️ Getting Started
 
-### 1️⃣ Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/linkedin-job-scraper.git
 cd linkedin-job-scraper
-2️⃣ Create a Virtual Environment (Recommended)
-bash
-Copy code
+```
+
+### 2. Set Up a Virtual Environment (Recommended)
+
+```bash
 python -m venv venv
-# Activate environment:
 # On Windows:
 venv\Scripts\activate
 # On macOS/Linux:
 source venv/bin/activate
-3️⃣ Install Dependencies
-bash
-Copy code
-pip install -r requirements.txt
-If you don’t have a requirements.txt yet, create one with the following content:
+```
 
-txt
-Copy code
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+#### If `requirements.txt` does not exist, create it with:
+
+```
 streamlit
 selenium
 beautifulsoup4
 pandas
-🧠 Configuration
-Before running the scraper, create a config.json file in your project root directory.
+```
 
-Example config.json file:
-json
-Copy code
+---
+
+## 🔑 Configuration
+
+Before running the app, create a `config.json` file in your project root directory:
+
+```json
 {
   "email": "your_linkedin_email@example.com",
   "password": "your_linkedin_password"
 }
-⚠️ Important Security Note:
+```
 
-Do NOT commit this file to GitHub or share it publicly.
+> **⚠️ Security Note:**  
+> Never commit this file to GitHub or share it publicly. For production, use environment variables instead.
 
-Use environment variables for production setups (explained below).
+---
 
-🌐 ChromeDriver Setup
-Make sure Google Chrome is installed.
+## 🌐 ChromeDriver Setup
 
-Download ChromeDriver matching your Chrome version:
-👉 https://chromedriver.chromium.org/downloads
+1. Ensure [Google Chrome](https://www.google.com/chrome/) is installed.
+2. Download the matching [ChromeDriver](https://chromedriver.chromium.org/downloads) version for your browser.
+3. Place the `chromedriver` executable in your project directory or add it to your system PATH.
 
-Place the chromedriver executable:
-
-In your project folder, or
-
-Add it to your system PATH
-
-You can test your ChromeDriver by running:
-
-bash
-Copy code
+Test installation with:
+```bash
 chromedriver --version
-🚀 How to Run the App
-Run the Streamlit app using:
+```
 
-bash
-Copy code
+---
+
+## 🚦 Running the App
+
+Launch the Streamlit app:
+```bash
 streamlit run app.py
-Replace app.py with your script filename if different.
+```
+*(Replace `app.py` if your script has a different name.)*
 
-🖥️ Usage Instructions
-Open the Streamlit interface in your browser (it will auto-open).
+---
 
-Enter a company name (e.g., Google, TCS, Infosys).
+## 🖥️ How to Use
 
-Choose how many jobs you want to fetch (5–50).
+1. **Open the Streamlit interface** (usually auto-opens in your browser).
+2. **Enter a company name** (e.g., Google, TCS, Infosys).
+3. **Select number of jobs** to fetch (5–50).
+4. **Click "Fetch Jobs"** and wait for the process to complete.
+5. **View results** in the interactive table or JSON viewer.
+6. **Export data** as a CSV if desired.
 
-Click Fetch Jobs.
+---
 
-Wait for the login → scraping → data display process.
+## 🏗️ Project Structure
 
-View results in:
-
-Interactive Data Table
-
-Expandable JSON Viewer
-
-Export as CSV
-
-📸 Screenshots
-🏠 Main UI
-(You can add an image here — e.g., ![App Screenshot](screenshots/home.png))
-
-mathematica
-Copy code
-🔍 LinkedIn Job Scraper
-[ Company Input Box ]
-[ Fetch Jobs Button ]
-📋 Output Example
-Title	Company	Location	Date Posted	Link
-Software Engineer	Google	Bengaluru, India	2025-10-10	https://linkedin.com/jobs/view/...
-
-⚙️ Optional: Run in Headless Mode
-If you want to run without opening a Chrome window (for background automation):
-
-In your script, uncomment this line inside get_driver():
-
-python
-Copy code
-options.add_argument("--headless=new")
-🧩 File Structure
-bash
-Copy code
+```
 linkedin-job-scraper/
 │
-├── app.py                 # Main Streamlit app
-├── config.json            # LinkedIn credentials (ignored by git)
-├── requirements.txt       # Python dependencies
-├── README.md              # Documentation
-└── screenshots/           # (Optional) App screenshots
-🧰 Troubleshooting
-Issue	Possible Cause	Solution
-❌ Login failed	Incorrect credentials or CAPTCHA	Double-check config.json; try manual login first
-❌ “Job list did not load.”	LinkedIn page took too long to load	Increase wait time or check your network
-❌ Selenium error “chromedriver not found”	ChromeDriver not installed / not in PATH	Reinstall ChromeDriver
-Blank results	LinkedIn changed UI structure	Update the HTML selectors in the scraper
+├── app.py            # Main Streamlit app
+├── config.json       # LinkedIn credentials (excluded from git)
+├── requirements.txt  # Python dependencies
+├── README.md         # Documentation
+└── screenshots/      # (Optional) App screenshots
+```
 
-🧑‍💻 Environment Variables (Advanced)
-To avoid storing credentials in config.json, use environment variables:
+---
 
-bash
-Copy code
+## 🖼️ Screenshots
+
+- **Main UI:**  
+  *(Add screenshots to `screenshots/` and embed here, e.g., ![App Screenshot](screenshots/home.png))*
+
+- **Example Output Table:**
+
+| Title             | Company | Location         | Date Posted | Link                       |
+|-------------------|---------|------------------|-------------|----------------------------|
+| Software Engineer | Google  | Bengaluru, India | 2025-10-10  | https://linkedin.com/jobs/… |
+
+---
+
+## ⚙️ Advanced: Headless Mode
+
+To run Chrome without opening a browser window, enable headless mode in your script (in `get_driver()`):
+
+```python
+options.add_argument("--headless=new")
+```
+
+---
+
+## 🛠️ Troubleshooting
+
+| Issue                                  | Possible Cause                          | Solution                                  |
+|-----------------------------------------|-----------------------------------------|-------------------------------------------|
+| ❌ Login failed                         | Wrong credentials/CAPTCHA               | Check `config.json`; try manual login     |
+| ❌ "Job list did not load."             | Page load timeout                       | Increase wait time or check internet      |
+| ❌ Selenium error "chromedriver not found" | ChromeDriver not installed/not in PATH | Install ChromeDriver, check PATH          |
+| Blank results                          | LinkedIn UI changed                     | Update HTML selectors in scraper          |
+
+---
+
+## 🔐 Environment Variables (Recommended for Security)
+
+Avoid storing credentials in `config.json`. Instead, set:
+
+```bash
 set LINKEDIN_EMAIL="your_email@example.com"
 set LINKEDIN_PASSWORD="your_password"
-Then modify your code:
+```
 
-python
-Copy code
+Update your code to use:
+
+```python
 import os
 email = os.getenv("LINKEDIN_EMAIL")
 password = os.getenv("LINKEDIN_PASSWORD")
-🧪 Future Improvements
- Integrate Gemini or GPT to parse job details semantically
+```
 
- Support company career pages (not just LinkedIn)
+---
 
- Export in Excel (.xlsx) format
+## 🧪 Future Roadmap
 
- Add pagination and deep job scroll
+- [ ] Integrate Gemini or GPT to semantically parse job descriptions
+- [ ] Support for scraping company career pages (not just LinkedIn)
+- [ ] Export to Excel (.xlsx) format
+- [ ] Pagination and deep job scroll for more results
+- [ ] Proxy support for IP rotation and anonymity
 
- Implement proxy support for IP rotation
+---
+
+## 🤝 Contributions & Feedback
+
+PRs and suggestions are welcome! Please open an issue for bug reports or feature requests.
+
+---
+
+**Happy scraping! 🚀**
